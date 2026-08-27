@@ -126,6 +126,18 @@ def test_put_replaces_contact(client, payload):
     assert body["company"] is None  # omitted fields are cleared by PUT
 
 
+def test_create_and_preserve_photo(client, payload):
+    photo = "data:image/png;base64,iVBORw0KGgo="
+    created = client.post(BASE, json={**payload, "photo": photo}).json()
+    assert created["photo"] == photo
+
+    updated = client.put(
+        f"{BASE}/{created['id']}",
+        json={**payload, "email": payload["email"], "photo": photo},
+    ).json()
+    assert updated["photo"] == photo
+
+
 def test_put_missing_contact_returns_404(client):
     response = client.put(
         f"{BASE}/9999",

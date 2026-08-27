@@ -69,6 +69,12 @@ class ContactBase(BaseModel):
         description="Free-form notes about the contact. No length limit.",
         examples=["Met at the SF hackathon."],
     )
+    photo: str | None = Field(
+        default=None,
+        max_length=700_000,
+        description="Optional profile photo stored as a base64 data URL.",
+        examples=["data:image/png;base64,iVBORw0KGgo="],
+    )
 
 
 _FULL_EXAMPLE = {
@@ -134,6 +140,11 @@ class ContactUpdate(BaseModel):
     postal_code: str | None = Field(default=None, max_length=20, description="New postal code.")
     country: str | None = Field(default=None, max_length=120, description="New country.")
     notes: str | None = Field(default=None, description="New notes; replaces the existing text.")
+    photo: str | None = Field(
+        default=None,
+        max_length=700_000,
+        description="New profile photo as a base64 data URL; send null to remove.",
+    )
 
 
 class ContactRead(ContactBase):
